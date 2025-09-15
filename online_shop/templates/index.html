@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #e3f2fd, #f1f8e9);
+            color: #2c3e50;
+        }
+
+        header {
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #bdc3c7;
+            margin-top: 1rem;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .product {
+            background-color: #ffffff;
+            border-left: 6px solid #3498db;
+            padding: 20px;
+            width: 260px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+        }
+
+        .product h3 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            color: #2c3e50;
+        }
+
+        .product p {
+            font-weight: bold;
+            color: #27ae60;
+            margin: 0.5rem 0;
+        }
+
+        .product a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .product a:hover {
+            background-color: #2980b9;
+        }
+
+        .empty-message {
+            margin: 2rem auto;
+            font-size: 1.1rem;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛍️ Product Catalog</h1>
+        <nav>
+            <a href="{{ url_for('cart') }}">View Cart</a> |
+            <a href="{{ url_for('checkout') }}">Checkout</a> |
+            <a href="{{ url_for('orders') }}">Orders</a>
+        </nav>
+        <hr>
+    </header>
+
+    <div class="container">
+        {% if products %}
+            {% for product in products %}
+                <div class="product">
+                    <h3>{{ product['name'] }}</h3>
+                    <p>Price: ₹{{ product['price'] }}</p>
+                    <a href="{{ url_for('add_to_cart', product_id=product['id']) }}">Add to Cart</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-message">No products available at the moment.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
